@@ -1,0 +1,15 @@
+/Users/zolbooganbat/Documents/GitHub/ExamPrep2/Homies.Data/bin/Debug/net6.0/Homies.Data.deps.json
+/Users/zolbooganbat/Documents/GitHub/ExamPrep2/Homies.Data/bin/Debug/net6.0/Homies.Data.runtimeconfig.json
+/Users/zolbooganbat/Documents/GitHub/ExamPrep2/Homies.Data/bin/Debug/net6.0/Homies.Data.dll
+/Users/zolbooganbat/Documents/GitHub/ExamPrep2/Homies.Data/bin/Debug/net6.0/Homies.Data.pdb
+/Users/zolbooganbat/Documents/GitHub/ExamPrep2/Homies.Data/obj/Debug/net6.0/Homies.Data.csproj.AssemblyReference.cache
+/Users/zolbooganbat/Documents/GitHub/ExamPrep2/Homies.Data/obj/Debug/net6.0/Homies.Data.GeneratedMSBuildEditorConfig.editorconfig
+/Users/zolbooganbat/Documents/GitHub/ExamPrep2/Homies.Data/obj/Debug/net6.0/Homies.Data.AssemblyInfoInputs.cache
+/Users/zolbooganbat/Documents/GitHub/ExamPrep2/Homies.Data/obj/Debug/net6.0/Homies.Data.AssemblyInfo.cs
+/Users/zolbooganbat/Documents/GitHub/ExamPrep2/Homies.Data/obj/Debug/net6.0/Homies.Data.csproj.CoreCompileInputs.cache
+/Users/zolbooganbat/Documents/GitHub/ExamPrep2/Homies.Data/obj/Debug/net6.0/Homies.Data.dll
+/Users/zolbooganbat/Documents/GitHub/ExamPrep2/Homies.Data/obj/Debug/net6.0/refint/Homies.Data.dll
+/Users/zolbooganbat/Documents/GitHub/ExamPrep2/Homies.Data/obj/Debug/net6.0/Homies.Data.pdb
+/Users/zolbooganbat/Documents/GitHub/ExamPrep2/Homies.Data/obj/Debug/net6.0/Homies.Data.genruntimeconfig.cache
+/Users/zolbooganbat/Documents/GitHub/ExamPrep2/Homies.Data/obj/Debug/net6.0/ref/Homies.Data.dll
+/Users/zolbooganbat/Documents/GitHub/ExamPrep2/Homies.Data/obj/Debug/net6.0/Homies.Data.sourcelink.json
