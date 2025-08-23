@@ -55,16 +55,12 @@ jobs:
 
       - name: Wait for SQL Server
         run: |
-          for i in {1..30}; do
+          echo "Waiting for SQL Server to be ready..."
+          for i in {1..45}; do
             /opt/mssql-tools/bin/sqlcmd -S localhost -U sa -P YourStrong!Passw0rd -Q "SELECT 1" && break
-            echo "Waiting for SQL Server..."
+            echo "Still waiting for SQL Server..."
             sleep 2
           done
-
-      - name: Set connection string for integration tests
-        if: github.ref == 'refs/heads/staging'
-        run: |
-          echo "ConnectionString=Server=localhost,1433;Database=Homies;User Id=sa;Password=YourStrong!Passw0rd;" >> $GITHUB_ENV
 
       - name: Run tests
         run: |
@@ -74,5 +70,8 @@ jobs:
             dotnet test Homies.UnitTests/Homies.UnitTests.csproj --no-build --verbosity normal
           elif [ "$BRANCH" = "staging" ]; then
             echo "Running integration tests..."
+            # Set environment variable for .NET connection string
+            export ConnectionStrings__DefaultConnection="Server=localhost,1433;Database=Homies;User Id=sa;Password=YourStrong!Passw0rd;"
+            echo "Using connection string: $ConnectionStrings__DefaultConnection"
             dotnet test Homes.IntegrationTests/Homes.IntegrationTests.csproj --no-build --verbosity normal
           fi
