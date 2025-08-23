@@ -61,6 +61,11 @@ jobs:
             sleep 2
           done
 
+      - name: Set connection string for integration tests
+        if: github.ref == 'refs/heads/staging'
+        run: |
+          echo "ConnectionString=Server=localhost,1433;Database=Homies;User Id=sa;Password=YourStrong!Passw0rd;" >> $GITHUB_ENV
+
       - name: Run tests
         run: |
           BRANCH=${GITHUB_REF##*/}
@@ -69,6 +74,5 @@ jobs:
             dotnet test Homies.UnitTests/Homies.UnitTests.csproj --no-build --verbosity normal
           elif [ "$BRANCH" = "staging" ]; then
             echo "Running integration tests..."
-            export ConnectionStrings__DefaultConnection="Server=localhost,1433;Database=Homies;User Id=sa;Password=YourStrong!Passw0rd;"
             dotnet test Homes.IntegrationTests/Homes.IntegrationTests.csproj --no-build --verbosity normal
           fi
