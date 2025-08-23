@@ -36,9 +36,9 @@ jobs:
         ports:
           - 1433:1433
         options: >-
-          --health-cmd "exit 0" 
-          --health-interval 10s 
-          --health-timeout 5s 
+          --health-cmd "exit 0"
+          --health-interval 10s
+          --health-timeout 5s
           --health-retries 5
 
     steps:
@@ -53,6 +53,14 @@ jobs:
       - name: Restore dependencies
         run: dotnet restore
 
+      - name: Wait for SQL Server
+        run: |
+          for i in {1..30}; do
+            /opt/mssql-tools/bin/sqlcmd -S localhost -U sa -P YourStrong!Passw0rd -Q "SELECT 1" && break
+            echo "Waiting for SQL Server..."
+            sleep 2
+          done
+
       - name: Run tests
         run: |
           BRANCH=${GITHUB_REF##*/}
@@ -61,7 +69,6 @@ jobs:
             dotnet test Homies.UnitTests/Homies.UnitTests.csproj --no-build --verbosity normal
           elif [ "$BRANCH" = "staging" ]; then
             echo "Running integration tests..."
-            # Update your connection string to point to the service container
-            export ConnectionString="Server=localhost,1433;Database=Homies;User Id=sa;Password=YourStrong!Passw0rd;"
+            export ConnectionStrings__DefaultConnection="Server=localhost,1433;Database=Homies;User Id=sa;Password=YourStrong!Passw0rd;"
             dotnet test Homes.IntegrationTests/Homes.IntegrationTests.csproj --no-build --verbosity normal
           fi
