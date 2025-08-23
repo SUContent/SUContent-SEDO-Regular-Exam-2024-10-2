@@ -13,13 +13,10 @@ namespace Homies.Data.Data
 
         }
 
-        public DbSet<Type> Types { get; set; } = null!;
-        public DbSet<Event> Events { get; set; } = null!;
-        public DbSet<EventParticipant> EventsParticipants { get; set; } = null!;
 
-        // public DbSet<Type> Types { get; set; }
-        // public DbSet<Event> Events { get; set; }
-        // public DbSet<EventParticipant> EventsParticipants { get; set; }
+        public DbSet<Type> Types { get; set; }
+        public DbSet<Event> Events { get; set; }
+        public DbSet<EventParticipant> EventsParticipants { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
