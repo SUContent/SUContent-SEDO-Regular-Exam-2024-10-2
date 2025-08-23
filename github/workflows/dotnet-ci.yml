@@ -40,7 +40,7 @@ jobs:
       - name: Restore dependencies
         run: dotnet restore
 
-      - name: Run Unit Tests
+      - name: Run unit tests
         run: dotnet test Homies.UnitTests/Homies.UnitTests.csproj --no-build --verbosity normal
 
   integration-tests:
@@ -60,6 +60,7 @@ jobs:
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
@@ -80,7 +81,7 @@ jobs:
             sleep 2
           done
 
-      - name: Run Integration Tests
+      - name: Run integration tests
         run: |
           export ConnectionStrings__DefaultConnection="Server=localhost,1433;Database=Homies;User Id=sa;Password=YourStrong!Passw0rd;"
           dotnet test Homes.IntegrationTests/Homes.IntegrationTests.csproj --no-build --verbosity normal
