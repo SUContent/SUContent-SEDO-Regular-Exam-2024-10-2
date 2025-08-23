@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        DOTNET_VERSION = '8.0.x' // adjust to your installed .NET SDK
+        DOTNET_VERSION = '8.0.x' 
     }
 
     stages {
@@ -20,27 +20,27 @@ pipeline {
 
         stage('Unit Tests') {
             when {
-                branch 'feature-ci-pipeline'
+                branch 'develop'
             }
             steps {
-                sh 'dotnet test Homies.UnitTests/Homies.UnitTests.csproj --no-build --verbosity normal'
+                sh 'dotnet test Homies.UnitTests/Homies.UnitTests.csproj --no-build --verbosity normal --logger "trx;LogFileName=unit_results.trx"'
             }
         }
 
         stage('Integration Tests') {
             when {
-                branch 'feature-ci-pipeline'
+                branch 'staging'
             }
             steps {
-                sh 'dotnet test Homes.IntegrationTests/Homes.IntegrationTests.csproj --no-build --verbosity normal'
+                sh 'dotnet test Homies.IntegrationTests/Homies.IntegrationTests.csproj --no-build --verbosity normal --logger "trx;LogFileName=int_results.trx"'
             }
         }
     }
 
     post {
         always {
-            junit '**/TestResults/*.xml' // collect test results
+
+            junit '**/TestResults/*.trx'
         }
     }
 }
-
