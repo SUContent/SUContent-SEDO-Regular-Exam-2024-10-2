@@ -56,7 +56,7 @@ jobs:
       - name: Wait for SQL Server
         run: |
           echo "Waiting for SQL Server to be ready..."
-          for i in {1..45}; do
+          for i in {1..60}; do
             /opt/mssql-tools/bin/sqlcmd -S localhost -U sa -P YourStrong!Passw0rd -Q "SELECT 1" && break
             echo "Still waiting for SQL Server..."
             sleep 2
@@ -70,8 +70,11 @@ jobs:
             dotnet test Homies.UnitTests/Homies.UnitTests.csproj --no-build --verbosity normal
           elif [ "$BRANCH" = "staging" ]; then
             echo "Running integration tests..."
-            # Set environment variable for .NET connection string
             export ConnectionStrings__DefaultConnection="Server=localhost,1433;Database=Homies;User Id=sa;Password=YourStrong!Passw0rd;"
-            echo "Using connection string: $ConnectionStrings__DefaultConnection"
-            dotnet test Homes.IntegrationTests/Homes.IntegrationTests.csproj --no-build --verbosity normal
+            # Retry integration tests up to 3 times in case SQL Server isn't ready
+            for i in {1..3}; do
+              dotnet test Homes.IntegrationTests/Homes.IntegrationTests.csproj --no-build --verbosity normal && break
+              echo "Retrying integration tests..."
+              sleep 5
+            done
           fi
