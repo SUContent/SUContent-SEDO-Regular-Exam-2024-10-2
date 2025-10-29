@@ -13,6 +13,7 @@ namespace Homies.Data.Data
 
         }
 
+
         public DbSet<Type> Types { get; set; }
         public DbSet<Event> Events { get; set; }
         public DbSet<EventParticipant> EventsParticipants { get; set; }
